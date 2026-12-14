@@ -1,0 +1,34 @@
+{
+    "name": "magedock/module-notifications",
+    "description": "MageDock Notifications: Push notifications through the MageDock relay for the MageDock app.",
+    "type": "magento2-module",
+    "version": "0.1.0",
+    "license": "OSL-3.0",
+    "require": {
+        "php": "~8.2.0||~8.3.0||~8.4.0",
+        "magedock/module-core": "^0.1.0",
+        "magento/framework": "*",
+        "magento/module-sales": "*",
+        "magento/module-customer": "*",
+        "magento/module-review": "*",
+        "magento/module-authorization": "*",
+        "magento/module-integration": "*",
+        "magento/module-store": "*",
+        "magento/module-cron": "*",
+        "magento/module-user": "*",
+        "magento/module-config": "*"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "MageDock\\Notifications\\": ""
+        }
+    },
+    "homepage": "https://magedock.app",
+    "support": {
+        "issues": "https://github.com/magedock-app/module-notifications/issues",
+        "source": "https://github.com/magedock-app/module-notifications"
+    }
+}

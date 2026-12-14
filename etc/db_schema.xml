@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="magedock_notification_device" resource="default" engine="innodb" comment="MageDock app devices that get push notifications">
+        <column xsi:type="int" name="device_id" unsigned="true" nullable="false" identity="true"/>
+        <column xsi:type="varchar" name="token_hash" length="64" nullable="false" comment="sha256 of the push token"/>
+        <column xsi:type="text" name="token" nullable="false" comment="APNs or FCM push token"/>
+        <column xsi:type="varchar" name="platform" length="16" nullable="false" comment="ios or android"/>
+        <column xsi:type="varchar" name="environment" length="16" nullable="false" default="production" comment="production or sandbox"/>
+        <column xsi:type="smallint" name="user_type" unsigned="true" nullable="false" comment="UserContextInterface type: 1 integration, 2 admin"/>
+        <column xsi:type="int" name="user_id" unsigned="true" nullable="false"/>
+        <column xsi:type="varchar" name="label" length="255" nullable="true" comment="Device name shown in the device list"/>
+        <column xsi:type="text" name="events" nullable="true" comment="JSON list of event codes"/>
+        <column xsi:type="text" name="store_ids" nullable="true" comment="JSON list of store view ids, null = all"/>
+        <column xsi:type="smallint" name="relay_registered" unsigned="true" nullable="false" default="0"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" on_update="false"/>
+        <column xsi:type="timestamp" name="updated_at" nullable="false" default="CURRENT_TIMESTAMP" on_update="true"/>
+        <column xsi:type="timestamp" name="last_sent_at" nullable="true"/>
+        <column xsi:type="varchar" name="last_error" length="255" nullable="true"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="device_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="MAGEDOCK_NOTIFICATION_DEVICE_TOKEN_HASH">
+            <column name="token_hash"/>
+        </constraint>
+    </table>
+    <table name="magedock_notification_queue" resource="default" engine="innodb" comment="MageDock push messages waiting for cron">
+        <column xsi:type="int" name="message_id" unsigned="true" nullable="false" identity="true"/>
+        <column xsi:type="varchar" name="event" length="32" nullable="false"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="true"/>
+        <column xsi:type="varchar" name="title" length="255" nullable="false"/>
+        <column xsi:type="varchar" name="body" length="1024" nullable="false"/>
+        <column xsi:type="varchar" name="route" length="255" nullable="true" comment="App deep link"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" on_update="false"/>
+        <column xsi:type="timestamp" name="sent_at" nullable="true"/>
+        <column xsi:type="smallint" name="attempts" unsigned="true" nullable="false" default="0"/>
+        <column xsi:type="varchar" name="error" length="255" nullable="true"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="message_id"/>
+        </constraint>
+        <index referenceId="MAGEDOCK_NOTIFICATION_QUEUE_SENT_AT" indexType="btree">
+            <column name="sent_at"/>
+        </index>
+    </table>
+</schema>

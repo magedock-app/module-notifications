@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <!-- Observers only queue a row; cron sends it, so checkout never waits on the network. -->
+    <event name="sales_model_service_quote_submit_success">
+        <observer name="magedock_notifications_order" instance="MageDock\Notifications\Observer\OrderPlaced"/>
+    </event>
+    <event name="customer_save_after_data_object">
+        <observer name="magedock_notifications_customer" instance="MageDock\Notifications\Observer\CustomerRegistered"/>
+    </event>
+    <event name="review_save_after">
+        <observer name="magedock_notifications_review" instance="MageDock\Notifications\Observer\ReviewSaved"/>
+    </event>
+</config>

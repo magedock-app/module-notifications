@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="magedock" translate="label" sortOrder="900">
+            <label>MageDock</label>
+        </tab>
+        <section id="magedock_notifications" translate="label" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+            <label>Push Notifications</label>
+            <tab>magedock</tab>
+            <resource>MageDock_Notifications::config</resource>
+            <group id="general" translate="label comment" sortOrder="10" showInDefault="1">
+                <label>Push Notifications</label>
+                <comment>Sends new orders, customers and reviews to the MageDock app on your admins' phones, through the MageDock relay. Each admin picks the events on their phone.</comment>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="show_amounts" translate="label comment" type="select" sortOrder="20" showInDefault="1">
+                    <label>Show Amounts</label>
+                    <comment>Order totals in the notification text.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="show_names" translate="label comment" type="select" sortOrder="30" showInDefault="1">
+                    <label>Show Customer Names</label>
+                    <comment>The text passes through the MageDock relay to Apple or Google; it is not stored there.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="relay_url" translate="label" type="text" sortOrder="40" showInDefault="1">
+                    <label>Relay URL</label>
+                    <validate>validate-url</validate>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <preference for="MageDock\Notifications\Api\DeviceManagementInterface" type="MageDock\Notifications\Model\DeviceManagement"/>
+    <type name="MageDock\Core\Model\ExtensionPool">
+        <arguments>
+            <argument name="extensions" xsi:type="array">
+                <item name="notifications" xsi:type="object">MageDock\Notifications\Model\Extension</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

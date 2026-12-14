@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Acl/etc/acl.xsd">
+    <acl>
+        <resources>
+            <resource id="Magento_Backend::admin">
+                <resource id="MageDock_Core::api">
+                    <!-- Each event also needs the admin's own resource (orders, customers, reviews) at send time. -->
+                    <resource id="MageDock_Notifications::notifications" title="Push Notifications" sortOrder="90">
+                        <resource id="MageDock_Notifications::manage" title="Manage All Devices" sortOrder="10"/>
+                    </resource>
+                </resource>
+                <resource id="Magento_Backend::stores">
+                    <resource id="Magento_Backend::stores_settings">
+                        <resource id="Magento_Config::config">
+                            <resource id="MageDock_Notifications::config" title="MageDock Push Notifications Section" sortOrder="200"/>
+                        </resource>
+                    </resource>
+                </resource>
+            </resource>
+        </resources>
+    </acl>
+</config>

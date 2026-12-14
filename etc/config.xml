@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <magedock_notifications>
+            <general>
+                <enabled>1</enabled>
+                <relay_url>https://relay.magedock.app</relay_url>
+                <show_amounts>1</show_amounts>
+                <show_names>1</show_names>
+            </general>
+        </magedock_notifications>
+    </default>
+</config>

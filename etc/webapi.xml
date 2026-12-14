@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+    <route url="/V1/magedock/notifications/device" method="GET">
+        <service class="MageDock\Notifications\Api\DeviceManagementInterface" method="getDevice"/>
+        <resources><resource ref="MageDock_Notifications::notifications"/></resources>
+    </route>
+    <route url="/V1/magedock/notifications/device/register" method="POST">
+        <service class="MageDock\Notifications\Api\DeviceManagementInterface" method="register"/>
+        <resources><resource ref="MageDock_Notifications::notifications"/></resources>
+    </route>
+    <route url="/V1/magedock/notifications/device/save" method="PUT">
+        <service class="MageDock\Notifications\Api\DeviceManagementInterface" method="save"/>
+        <resources><resource ref="MageDock_Notifications::notifications"/></resources>
+    </route>
+    <route url="/V1/magedock/notifications/device/remove" method="POST">
+        <service class="MageDock\Notifications\Api\DeviceManagementInterface" method="remove"/>
+        <resources><resource ref="MageDock_Notifications::notifications"/></resources>
+    </route>
+    <route url="/V1/magedock/notifications/device/test" method="POST">
+        <service class="MageDock\Notifications\Api\DeviceManagementInterface" method="test"/>
+        <resources><resource ref="MageDock_Notifications::notifications"/></resources>
+    </route>
+    <route url="/V1/magedock/notifications/devices" method="GET">
+        <service class="MageDock\Notifications\Api\DeviceManagementInterface" method="getList"/>
+        <resources><resource ref="MageDock_Notifications::manage"/></resources>
+    </route>
+    <route url="/V1/magedock/notifications/devices/delete" method="POST">
+        <service class="MageDock\Notifications\Api\DeviceManagementInterface" method="delete"/>
+        <resources><resource ref="MageDock_Notifications::manage"/></resources>
+    </route>
+</routes>

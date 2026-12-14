@@ -1,0 +1,45 @@
+{
+    "magedock_notification_device": {
+        "column": {
+            "device_id": true,
+            "token_hash": true,
+            "token": true,
+            "platform": true,
+            "environment": true,
+            "user_type": true,
+            "user_id": true,
+            "label": true,
+            "events": true,
+            "store_ids": true,
+            "relay_registered": true,
+            "created_at": true,
+            "updated_at": true,
+            "last_sent_at": true,
+            "last_error": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "MAGEDOCK_NOTIFICATION_DEVICE_TOKEN_HASH": true
+        }
+    },
+    "magedock_notification_queue": {
+        "column": {
+            "message_id": true,
+            "event": true,
+            "store_id": true,
+            "title": true,
+            "body": true,
+            "route": true,
+            "created_at": true,
+            "sent_at": true,
+            "attempts": true,
+            "error": true
+        },
+        "index": {
+            "MAGEDOCK_NOTIFICATION_QUEUE_SENT_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}
