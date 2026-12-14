@@ -2,7 +2,7 @@
     "name": "magedock/module-notifications",
     "description": "MageDock Notifications: Push notifications through the MageDock relay for the MageDock app.",
     "type": "magento2-module",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "license": "OSL-3.0",
     "require": {
         "php": "~8.2.0||~8.3.0||~8.4.0",
