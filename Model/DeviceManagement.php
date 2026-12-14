@@ -140,7 +140,7 @@ class DeviceManagement implements DeviceManagementInterface
         if (!is_array($values)) {
             throw new InputException(__('"values" must be an object.'));
         }
-        $device = $this->own($token, true);
+        $device = $this->own($token, false) ?? $this->registerOnSave($token, $values);
         $data = [];
         if (array_key_exists('events', $values)) {
             $allowed = $this->allowedEvents($device['user_type'], $device['user_id']);
@@ -265,6 +265,22 @@ class DeviceManagement implements DeviceManagementInterface
     /**
      * The device for this token, if it belongs to the caller (or the caller manages all devices).
      */
+    /**
+     * Saving the settings of a device the store doesn't know yet registers it first: the app may have got its
+     * token (permission just granted) after its start-up registration. Platform and environment come from
+     * the values when the app sends them, else from the token's format (production).
+     */
+    private function registerOnSave(string $token, array $values): array
+    {
+        if ($token === '' || $this->devices->byToken($token)) {
+            return $this->own($token, true); // someone else's device: not found for this user
+        }
+        $platform = (string) ($values['platform'] ?? (preg_match(self::IOS_TOKEN, $token) ? 'ios' : 'android'));
+        $environment = (string) ($values['environment'] ?? 'production');
+        $this->register($token, $platform, $environment, (string) ($values['label'] ?? ''));
+        return $this->own($token, true);
+    }
+
     private function own(string $token, bool $required): ?array
     {
         $device = $token !== '' ? $this->devices->byToken($token) : null;
